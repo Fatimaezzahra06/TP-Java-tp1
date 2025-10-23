@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class TestPrimalite {
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        System.out.print("Entrez un nombre : ");
+        int n = input.nextInt();
+
+        boolean premier = true;
+
+        if (n <= 1)
+            premier = false;
+        else {
+            for (int i = 2; i * i <= n; i++) {
+                if (n % i == 0) {
+                    premier = false;
+                    break;
+                }
+            }
+        }
+
+        if (premier)
+            System.out.println(n + " est un nombre premier.");
+        else
+            System.out.println(n + " n'est pas un nombre premier.");
+    }
+}
